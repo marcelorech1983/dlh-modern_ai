@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chat prompt template with system and human messages."""
-import langchain_core.prompts
+from langchain import prompts
 
 
 def create_chat_prompt_template(system_message, human_message,
@@ -15,7 +15,7 @@ def create_chat_prompt_template(system_message, human_message,
     if placeholder is not None:
         messages.append(("placeholder", placeholder))
 
-    template = langchain_core.prompts.ChatPromptTemplate.from_messages(
+    template = prompts.ChatPromptTemplate.from_messages(
         messages
     )
     return template

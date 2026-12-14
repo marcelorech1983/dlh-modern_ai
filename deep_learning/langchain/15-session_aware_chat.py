@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Chatbot that remembers each session."""
-import langchain_core.runnables.history
+from langchain_core import runnables
 
 
 def create_session_aware_chat(retrieval_chain, get_session_history,
                               input_key, history_key, output_key):
     """Wrap the chain so it keeps the history."""
     # no need to pass the history by hand anymore
-    chain = langchain_core.runnables.history.RunnableWithMessageHistory(
+    chain = runnables.RunnableWithMessageHistory(
         retrieval_chain,
         get_session_history,
         input_messages_key=input_key,
