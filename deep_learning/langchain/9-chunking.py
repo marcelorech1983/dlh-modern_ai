@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cut long documents into smaller overlapping chunks."""
+"""Split the documents into chunks."""
 import langchain_text_splitters
 
 
 def split_into_chunks(docs, chunk_size, chunk_overlap):
-    """Return a list of chunks of at most chunk_size characters."""
-    # it tries to cut at paragraphs, then lines, then words
+    """Split docs with the recursive character splitter."""
+    # size is in characters, not words
     splitter = langchain_text_splitters.RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap

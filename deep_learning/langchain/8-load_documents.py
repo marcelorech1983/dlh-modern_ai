@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Load text files from a folder as LangChain documents."""
+"""Load the files of a folder as documents."""
 import langchain_community.document_loaders
 
 
 def load_documents(folder_path, file_pattern):
-    """Return a list of documents, one for each matching file."""
-    # DirectoryLoader finds the files, TextLoader reads each one
+    """Load every file that matches the pattern."""
+    # TextLoader reads each file, utf-8 because of the curly quotes
     loader = langchain_community.document_loaders.DirectoryLoader(
         folder_path,
         glob=file_pattern,

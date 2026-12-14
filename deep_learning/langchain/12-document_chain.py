@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Answer a question using documents and the chat history."""
+"""Chain that answers using documents and history."""
 import langchain.chains.combine_documents
 import langchain_core.prompts
 
 
 def document_answer_chain(llm, system_message, human_message):
-    """Return the chat prompt and the chain that reads the documents."""
-    # order matters: system, then the history, then the new question
+    """Create the prompt and the stuff documents chain."""
+    # order: system, history, question
     history = langchain_core.prompts.MessagesPlaceholder(
         variable_name="chat_history"
     )
@@ -16,7 +16,7 @@ def document_answer_chain(llm, system_message, human_message):
         ("human", human_message)
     ])
 
-    # "stuff" puts all the documents into {context} of the prompt
+    # stuff = all the docs go inside {context}
     chain = langchain.chains.combine_documents.create_stuff_documents_chain(
         llm, prompt
     )

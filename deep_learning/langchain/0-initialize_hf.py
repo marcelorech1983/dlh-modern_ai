@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run a Hugging Face model on our computer through LangChain."""
+"""Load a local Hugging Face model with LangChain."""
 import langchain_huggingface
 
 
 def initialize_hf_llm(model_name, max_tokens):
-    """Return a HuggingFacePipeline for text-to-text generation."""
-    # downloads the model the first time, then uses the cached copy
+    """Load the model as a text2text pipeline."""
+    # first run downloads it, after that it comes from the cache
     llm = langchain_huggingface.HuggingFacePipeline.from_model_id(
         model_id=model_name,
         task="text2text-generation",

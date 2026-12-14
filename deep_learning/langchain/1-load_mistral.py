@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Connect LangChain to a Mistral model through the Mistral API."""
+"""Use a Mistral chat model with LangChain."""
 import langchain_mistralai
 
 
 def load_mistral(model_name, temperature):
-    """Return a ChatMistralAI model (needs MISTRAL_API_KEY)."""
-    # the API key is read from the MISTRAL_API_KEY environment variable
+    """Create the Mistral chat model."""
+    # no key here, it reads MISTRAL_API_KEY from the environment
     llm = langchain_mistralai.ChatMistralAI(
         model=model_name,
         temperature=temperature

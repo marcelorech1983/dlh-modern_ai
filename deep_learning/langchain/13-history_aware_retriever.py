@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Search documents using the chat history, not only the last question."""
+"""Retriever that also looks at the chat history."""
 import langchain.chains
 import langchain_core.prompts
 
 
 def build_history_aware_retriever(llm, retriever, human_message):
-    """Return the search prompt and the history-aware retriever."""
-    # order matters: first the history, then the new question
+    """Create the prompt and the history aware retriever."""
+    # history first, then the new question
     history = langchain_core.prompts.MessagesPlaceholder(
         variable_name="chat_history"
     )
@@ -15,7 +15,7 @@ def build_history_aware_retriever(llm, retriever, human_message):
         ("human", human_message)
     ])
 
-    # the llm writes a better search query, then the retriever uses it
+    # the llm rewrites the question so "them" makes sense
     history_retriever = langchain.chains.create_history_aware_retriever(
         llm, retriever, prompt
     )

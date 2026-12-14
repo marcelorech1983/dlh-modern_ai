@@ -1,29 +1,29 @@
 # LangChain
 
-This project uses LangChain to build applications around language models. It starts by running a Hugging Face model locally and calling a Mistral model through its API, then builds message lists and prompt templates, a tool-using agent and a pandas DataFrame agent. The last part is a Retrieval Augmented Generation (RAG) chatbot: it loads help-center articles, splits them into chunks, turns them into embeddings, stores them in a FAISS vector store, and answers questions with a history-aware retrieval chain that remembers each session.
+In this project I learn LangChain. First I run a small Hugging Face model and connect to Mistral with its API. Then I work with messages and prompt templates, and I build two agents: one that uses tools and one that answers questions about a pandas DataFrame. At the end I build a RAG chatbot over help center articles: load them, split them into chunks, create embeddings, search them with FAISS and keep the chat history for each session.
 
 ## Tasks
 
 | # | Task | File | Status |
 |---|---|---|---|
-| 0 | Initialize Hugging Face LLM in LangChain | `0-initialize_hf.py` | To do |
-| 1 | Load Mistral using LangChain | `1-load_mistral.py` | To do |
-| 2 | Retrieve LLM Response | `2-get_llm_response.py` | To do |
-| 3 | Build a Message Sequence | `3-message_sequence.py` | To do |
-| 4 | Create and Use a Prompt Template | `4-prompt_template.py` | To do |
-| 5 | Setup Chat-Style Prompt | `5-chat_prompt_template.py` | To do |
-| 6 | Multi-Tool Agent | `6-tool_agent.py` | To do |
-| 7 | Pandas DataFrame Agent | `7-dataframe_agent.py` | To do |
-| 8 | (RAG) Document Loader | `8-load_documents.py` | To do |
-| 9 | (RAG) Chunking | `9-chunking.py` | To do |
-| 10 | (RAG) Load Embedding Model | `10-create_embeddings.py` | To do |
-| 11 | (RAG) Create Vector Store | `11-create_faiss_vectorstore.py` | To do |
-| 12 | (RAG) Get Answer Using Document Chain | `12-document_chain.py` | To do |
-| 13 | (RAG) History-Aware Retriever | `13-history_aware_retriever.py` | To do |
-| 14 | (RAG) Conversational Retrieval Chain | `14-conversational_retrieval_chain.py` | To do |
-| 15 | (RAG) Session-Aware Q&A Chatbot | `15-session_aware_chat.py` | To do |
+| 0 | Initialize Hugging Face LLM in LangChain | `0-initialize_hf.py` | Done |
+| 1 | Load Mistral using LangChain | `1-load_mistral.py` | Done |
+| 2 | Retrieve LLM Response | `2-get_llm_response.py` | Done |
+| 3 | Build a Message Sequence | `3-message_sequence.py` | Done |
+| 4 | Create and Use a Prompt Template | `4-prompt_template.py` | Done |
+| 5 | Setup Chat-Style Prompt | `5-chat_prompt_template.py` | Done |
+| 6 | Multi-Tool Agent | `6-tool_agent.py` | Done |
+| 7 | Pandas DataFrame Agent | `7-dataframe_agent.py` | Done |
+| 8 | (RAG) Document Loader | `8-load_documents.py` | Done |
+| 9 | (RAG) Chunking | `9-chunking.py` | Done |
+| 10 | (RAG) Load Embedding Model | `10-create_embeddings.py` | Done |
+| 11 | (RAG) Create Vector Store | `11-create_faiss_vectorstore.py` | Done |
+| 12 | (RAG) Get Answer Using Document Chain | `12-document_chain.py` | Done |
+| 13 | (RAG) History-Aware Retriever | `13-history_aware_retriever.py` | Done |
+| 14 | (RAG) Conversational Retrieval Chain | `14-conversational_retrieval_chain.py` | Done |
+| 15 | (RAG) Session-Aware Q&A Chatbot | `15-session_aware_chat.py` | Done |
 
-0 of 16 tasks complete.
+16 of 16 tasks complete.
 
 ## Dataset
 

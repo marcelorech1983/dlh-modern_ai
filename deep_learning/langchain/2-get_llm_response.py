@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Send a prompt to a language model and get the answer back."""
+"""Ask the model something and get the answer."""
 
 
 def get_response(llm, prompt):
-    """Return the full response of the model to the prompt."""
-    # invoke works for models, chains and agents
+    """Send the prompt and return the whole response."""
+    # invoke also works later for the agents
     response = llm.invoke(prompt)
     return response

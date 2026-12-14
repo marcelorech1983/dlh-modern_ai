@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Make a reusable prompt with placeholders."""
+"""Prompt template with variables."""
 import langchain_core.prompts
 
 
 def create_prompt_template(template_str, input_variables):
-    """Return a PromptTemplate that we can fill with different values."""
-    # names inside {} in template_str are the placeholders
+    """Create the template, we fill it later with format."""
+    # the variables are the names between { }
     template = langchain_core.prompts.PromptTemplate(
         template=template_str,
         input_variables=input_variables
